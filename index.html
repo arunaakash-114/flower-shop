@@ -42,28 +42,45 @@
     top: 0; left: 0; right: 0;
     display: flex;
     align-items: center;
-    padding: 18px var(--pad) 0;
+    gap: clamp(18px, 3vw, 42px);
+    min-height: 72px;
+    padding: 10px var(--pad);
+    background: rgba(231, 227, 251, .96);
+    border-bottom: 1px solid rgba(13, 11, 26, .08);
+    box-shadow: 0 6px 24px rgba(39, 28, 83, .06);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
     pointer-events: none;
   }
   .nav > * { pointer-events: auto; }
 
   .logo {
-    width: 40px; height: 40px;
-    display: grid;
-    place-items: center;
-    margin-right: clamp(28px, 5vw, 66px);
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 10px;
+    width: auto;
+    height: 42px;
+    margin-right: auto;
+    white-space: nowrap;
   }
   .logo svg {
-    width: 38px; height: 38px;
+    width: 32px; height: 32px;
     transition: transform .6s cubic-bezier(.2,.8,.2,1);
   }
   .logo:hover svg { transform: rotate(90deg); }
+  .logo__wordmark {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -.055em;
+  }
 
   .nav__links {
     display: flex;
-    gap: clamp(22px, 4.5vw, 58px);
-    font-size: 15.5px;
-    font-weight: 400;
+    align-items: center;
+    gap: clamp(20px, 3vw, 42px);
+    font-size: 13px;
+    font-weight: 500;
   }
   .nav__links a { position: relative; }
   .nav__links a::after {
@@ -79,15 +96,47 @@
   .nav__links a:hover::after { transform: scaleX(1); }
 
   .nav__cta {
-    margin-left: auto;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    margin-left: 0;
+    padding: 0 19px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
     font-weight: 600;
-    font-size: 16px;
-    padding-right: clamp(0px, 4vw, 70px);
+    font-size: 12px;
+    transition: color .25s ease, background-color .25s ease, transform .25s ease;
+  }
+  .nav__cta:hover { transform: translateY(-2px); background: var(--violet); }
+  .nav__cta:focus-visible,
+  .nav__links a:focus-visible,
+  .logo:focus-visible { outline: 2px solid var(--violet); outline-offset: 4px; }
+  .cart-count {
+    display: inline-grid;
+    min-width: 20px;
+    height: 20px;
+    margin-left: 4px;
+    padding: 0 5px;
+    place-items: center;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 10px;
+    line-height: 1;
   }
 
-  .nav, .badge { transition: color .5s ease; }
+  .nav { transition: color .5s ease, background-color .5s ease, border-color .5s ease; }
+  .badge { transition: color .5s ease; }
+  body.on-dark .nav {
+    background: rgba(13, 11, 26, .94);
+    border-bottom-color: rgba(255, 255, 255, .12);
+  }
   body.on-dark .nav,
   body.on-dark .badge { color: #fff; }
+  body.on-dark .nav__cta { background: #fff; color: var(--ink); }
+  body.on-dark .nav__cta:hover { background: #d9ccff; }
 
   /* ---------------- badge ---------------- */
   .badge {
@@ -110,7 +159,7 @@
   #bee {
     position: fixed;
     inset: 0;
-    z-index: 20;
+    z-index: 22;
     width: 100%;
     height: 100%;
     pointer-events: none;
@@ -118,21 +167,6 @@
     transition: opacity 1.2s ease;
   }
   #bee.ready { opacity: 1; }
-  .bee-fallback {
-    position: fixed;
-    z-index: 19;
-    top: 37vh;
-    right: clamp(24px, 12vw, 170px);
-    width: clamp(78px, 11vw, 145px);
-    pointer-events: none;
-    animation: bee-float 2.8s ease-in-out infinite;
-    transition: opacity .6s ease;
-  }
-  #bee.ready + .bee-fallback { opacity: 0; animation: none; }
-  @keyframes bee-float {
-    0%, 100% { transform: translate3d(0,0,0) rotate(-7deg); }
-    50% { transform: translate3d(14px,-20px,0) rotate(7deg); }
-  }
 
   /* ---------------- sections ---------------- */
   section {
@@ -339,15 +373,31 @@
 
   /* ---------------- footer ---------------- */
   .foot {
-    background: #e7e3fb;
-    height: 100vh;
-    z-index: 1;
+    display: flex;
+    height: auto;
+    min-height: clamp(640px, 82vh, 860px);
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(94px, 12vh, 132px) var(--pad) 36px;
+    background: radial-gradient(ellipse at 50% 20%, #f5f2ff 0%, #e7e3fb 72%);
+    z-index: auto;
   }
-  .foot .brand {
-    position: absolute;
-    left: var(--pad);
-    bottom: 80px;
+  .foot__bottom {
+    position: relative;
+    z-index: 21;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 36px;
+    padding: 24px 140px 20px 24px;
+    border: 1px solid rgba(255, 255, 255, .76);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .48);
+    box-shadow: 0 14px 40px rgba(67, 50, 125, .06);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
   }
+  .foot .brand { position: static; }
   .foot .brand strong {
     display: block;
     font-size: clamp(30px, 3vw, 46px);
@@ -357,25 +407,35 @@
   .foot .brand span { font-size: 14px; color: var(--muted); }
 
   .foot .cols {
-    position: absolute;
-    right: calc(var(--pad) + 120px);
-    bottom: 80px;
     display: flex;
-    gap: 64px;
-    font-size: 14.5px;
+    gap: clamp(32px, 5vw, 68px);
+    font-size: 13px;
     font-weight: 500;
   }
-  .foot .cols a { display: block; line-height: 1.9; }
+  .foot .cols > div { display: grid; gap: 8px; align-content: start; }
+  .foot .cols a { display: block; line-height: 1.5; transition: color .2s ease; }
   .foot .cols a:hover { color: var(--violet); }
 
   .foot .cta {
-    position: absolute;
-    left: 50%;
-    top: 18vh;
-    transform: translateX(-50%);
+    position: relative;
+    z-index: 21;
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: min(780px, 100%);
+    margin: auto;
+    padding: clamp(30px, 4vw, 52px) clamp(20px, 4vw, 48px);
+    border: 1px solid rgba(255, 255, 255, .82);
+    border-radius: 26px;
+    background: rgba(255, 255, 255, .82);
+    box-shadow: 0 22px 64px rgba(67, 50, 125, .1);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
     text-align: center;
   }
-  .foot .cta .title { font-size: clamp(30px, 3.6vw, 60px); }
+  .foot .cta .title { font-size: clamp(34px, 4.2vw, 64px); line-height: 1.06; }
 
   /* ---------------- flower collection ---------------- */
   .products {
@@ -383,8 +443,9 @@
     min-height: 100vh;
     padding: clamp(86px, 10vh, 130px) var(--pad);
     background: linear-gradient(180deg, #e4e0fa 0%, #f0edfc 100%);
-    z-index: 2;
+    z-index: 21;
   }
+  body.products-visible .badge { opacity: 0; visibility: hidden; }
   .products__inner { width: min(1180px, 100%); margin: 0 auto; }
   .products__heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
   .products__heading .title { margin-top: 12px; }
@@ -402,12 +463,13 @@
   .product:nth-child(3) .product__art { background: #d9e8dc; }
   .product:nth-child(4) .product__art { background: #f3e5c7; }
   .product__art img { width: 100%; height: 100%; object-fit: contain; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .product__art--photo img { object-fit: cover; }
   .product:hover .product__art img { transform: scale(1.09) rotate(-4deg); }
   .product__details { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 13px 0 8px; }
   .product__details h3 { font-size: clamp(13px, 1.15vw, 16px); font-weight: 600; }
   .product__details span { font-size: 13px; font-weight: 600; white-space: nowrap; }
   .product__copy { color: var(--muted); font-size: 11px; line-height: 1.55; }
-  .product__link { display: inline-block; margin-top: 10px; padding-bottom: 3px; border-bottom: 1px solid currentColor; font-size: 11px; font-weight: 600; }
+  .product__link { display: inline-block; margin-top: 10px; padding: 0 0 3px; border: 0; border-bottom: 1px solid currentColor; background: transparent; color: inherit; font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; }
   .product__link:hover { color: var(--violet); }
 
   /* ---------------- loader ---------------- */
@@ -429,7 +491,13 @@
 
   /* ---------------- mobile ---------------- */
   @media (max-width: 760px) {
-    .nav__links { display: none; }
+    .nav { min-height: 58px; gap: 10px; padding: 8px 14px; }
+    .logo { height: 36px; gap: 7px; }
+    .logo svg { width: 27px; height: 27px; }
+    .logo__wordmark { font-size: clamp(11px, 3.2vw, 13px); }
+    .nav__links { gap: clamp(8px, 2.2vw, 13px); font-size: clamp(9px, 2.7vw, 11px); }
+    .nav__cta { display: none; }
+    .cart-count { min-width: 17px; height: 17px; margin-left: 2px; padding: 0 4px; font-size: 9px; }
 
     .hero h1 { top: 14vh; }
     .hero__side {
@@ -456,8 +524,28 @@
     .s2 .text { left: 18px; right: 18px; width: auto; top: 14vh; }
     .s3 .flower--passion { width: 90vw; }
 
-    .foot .cols { right: 18px; bottom: 150px; gap: 30px; }
-    .foot .brand { bottom: 150px; }
+    .foot {
+      min-height: 0;
+      padding: 82px 20px 68px;
+    }
+    .foot .cta { padding: 28px 18px; border-radius: 22px; }
+    .foot .cta .title { font-size: clamp(32px, 9vw, 44px); }
+    .foot__bottom {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 24px;
+      padding: 22px 18px 18px;
+    }
+    .foot .brand strong { font-size: 29px; }
+    .foot .brand span { font-size: 12px; }
+    .foot .cols {
+      display: grid;
+      width: 100%;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      font-size: 12px;
+    }
+    .foot .cols > div { gap: 8px; }
     .products { padding: 72px 18px; }
     .products__heading { display: block; margin-bottom: 23px; }
     .products__heading .title { font-size: 34px; }
@@ -468,6 +556,7 @@
     .product__copy { font-size: 10px; }
   }
 </style>
+<link rel="stylesheet" href="site-shell.css">
 </head>
 <body>
 
@@ -477,32 +566,30 @@
   </svg>
 </div>
 
-<nav class="nav">
-  <a class="logo" href="#top" aria-label="Home">
+<nav class="nav" aria-label="Main navigation">
+  <a class="logo" href="index.html#top" aria-label="Home">
     <svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">
       <path d="M20 0c1.2 11.5 8.5 18.8 20 20-11.5 1.2-18.8 8.5-20 20-1.2-11.5-8.5-18.8-20-20C11.5 18.8 18.8 11.5 20 0z"/>
     </svg>
+    <span class="logo__wordmark">stem &amp; story</span>
   </a>
-  <div class="nav__links">
-    <a href="#flowers">Shop bouquets</a>
-    <a href="#about">Our story</a>
+  <button class="nav__toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-menu">
+    <span></span><span></span>
+  </button>
+  <div class="nav__menu" id="site-menu">
+    <p class="nav__menu-label">Explore</p>
+    <div class="nav__links">
+      <a href="index.html#top" aria-current="page">Home</a>
+      <a href="index-juice.html#about">About</a>
+      <a href="index-ice.html#flowers">Products</a>
+      <a href="cart.html">Cart <span class="cart-count">0</span></a>
+    </div>
+    <a class="nav__cta" href="index-ice.html#flowers">Order flowers</a>
   </div>
-  <a class="nav__cta" href="#contact">Order flowers</a>
 </nav>
+<div class="nav__scrim" aria-hidden="true"></div>
 
 <canvas id="bee"></canvas>
-<svg class="bee-fallback" viewBox="0 0 160 120" aria-hidden="true">
-  <g transform="translate(82 61) rotate(-18)">
-    <ellipse cx="-8" cy="-26" rx="24" ry="12" fill="#edf3ee" fill-opacity=".92" transform="rotate(-25 -8 -26)"/>
-    <ellipse cx="13" cy="-27" rx="21" ry="11" fill="#edf3ee" fill-opacity=".82" transform="rotate(22 13 -27)"/>
-    <ellipse cx="0" cy="0" rx="35" ry="23" fill="#edbd42"/>
-    <path d="M-16-26h10v52h-10zM3-26h10v52H3zM21-25h10v50H21z" fill="#302b20"/>
-    <ellipse cx="-34" cy="-5" rx="13" ry="12" fill="#343027"/>
-    <circle cx="-38" cy="-8" r="3" fill="#fff"/>
-    <path d="M-39-17c-9-13-15-9-14-2M-30-18c-4-14 3-16 7-10M30 2c14-4 23-3 31 1" fill="none" stroke="#3b3426" stroke-linecap="round" stroke-width="2.5"/>
-  </g>
-</svg>
-
 <main>
   <section class="hero" id="top" data-theme="light">
     <h1 data-speed="0.55">
@@ -524,7 +611,7 @@
     </div>
   </section>
 
-  <section class="s1" id="about" data-theme="light">
+  <section class="s1" id="about-intro" data-theme="light">
     <img class="flower flower--hang" data-speed="0.35" data-rot="-6" alt=""
          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132924_764b726d-d37a-44cc-8eba-662d823d9a4c.png">
     <div class="num reveal">01</div>
@@ -568,25 +655,73 @@
           <div class="product__art"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132919_c994332b-7f9d-43b5-933d-1e94faa91dd4.png" alt="Soft pink cosmos flowers"></div>
           <div class="product__details"><h3>Cosmos Daydream</h3><span>$68</span></div>
           <p class="product__copy">Airy cosmos and garden greens, gathered just for today.</p>
-          <a class="product__link" href="#contact">Choose this bouquet ↗</a>
+          <button class="product__link" type="button" data-add-to-cart="Cosmos Daydream" data-price="68">Add to cart ↗</button>
         </article>
         <article class="product reveal d1">
           <div class="product__art"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132924_764b726d-d37a-44cc-8eba-662d823d9a4c.png" alt="Blush seasonal garden flowers"></div>
           <div class="product__details"><h3>Soft Sunday</h3><span>$82</span></div>
           <p class="product__copy">A romantic mix of blush blooms and delicate stems.</p>
-          <a class="product__link" href="#contact">Choose this bouquet ↗</a>
+          <button class="product__link" type="button" data-add-to-cart="Soft Sunday" data-price="82">Add to cart ↗</button>
         </article>
         <article class="product reveal d2">
           <div class="product__art"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132926_a7892ae5-8052-4e4b-96a8-ccbdcaaaa5ad.png" alt="Bright iris and seasonal flowers"></div>
           <div class="product__details"><h3>Wild Iris</h3><span>$76</span></div>
           <p class="product__copy">Colorful, expressive stems with a little garden wildness.</p>
-          <a class="product__link" href="#contact">Choose this bouquet ↗</a>
+          <button class="product__link" type="button" data-add-to-cart="Wild Iris" data-price="76">Add to cart ↗</button>
         </article>
         <article class="product reveal d3">
           <div class="product__art"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261017_132921_d71538ea-5066-4372-963a-2f2d6468374f.png" alt="Colorful passion flowers and greenery"></div>
           <div class="product__details"><h3>Garden Party</h3><span>$94</span></div>
           <p class="product__copy">A happy, full bouquet for the moments worth celebrating.</p>
-          <a class="product__link" href="#contact">Choose this bouquet ↗</a>
+          <button class="product__link" type="button" data-add-to-cart="Garden Party" data-price="94">Add to cart ↗</button>
+        </article>
+        <article class="product reveal">
+          <div class="product__art product__art--photo"><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Golden flowers blooming in a sunny field" loading="lazy" decoding="async"></div>
+          <div class="product__details"><h3>Sunshine Stems</h3><span>$74</span></div>
+          <p class="product__copy">A bright, golden bunch to bring a little sunshine indoors.</p>
+          <button class="product__link" type="button" data-add-to-cart="Sunshine Stems" data-price="74">Add to cart ↗</button>
+        </article>
+        <article class="product reveal d1">
+          <div class="product__art product__art--photo"><img src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Deep red roses gathered in a bouquet" loading="lazy" decoding="async"></div>
+          <div class="product__details"><h3>Ruby Rose Romance</h3><span>$96</span></div>
+          <p class="product__copy">Velvety red roses, made for a heartfelt note.</p>
+          <button class="product__link" type="button" data-add-to-cart="Ruby Rose Romance" data-price="96">Add to cart ↗</button>
+        </article>
+        <article class="product reveal d2">
+          <div class="product__art product__art--photo"><img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Colorful rainbow roses arranged together" loading="lazy" decoding="async"></div>
+          <div class="product__details"><h3>Color Pop Roses</h3><span>$108</span></div>
+          <p class="product__copy">A playful mix of vivid roses for a joyful surprise.</p>
+          <button class="product__link" type="button" data-add-to-cart="Color Pop Roses" data-price="108">Add to cart ↗</button>
+        </article>
+        <article class="product reveal d3">
+          <div class="product__art product__art--photo"><img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Soft pink tulip standing in bloom" loading="lazy" decoding="async"></div>
+          <div class="product__details"><h3>Pink Tulip Daydream</h3><span>$72</span></div>
+          <p class="product__copy">A graceful pink tulip with a simple, romantic feel.</p>
+          <button class="product__link" type="button" data-add-to-cart="Pink Tulip Daydream" data-price="72">Add to cart ↗</button>
+        </article>
+        <article class="product reveal">
+          <div class="product__art product__art--photo"><img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Colorful bouquet of pink and yellow flowers" loading="lazy" decoding="async"></div>
+          <div class="product__details"><h3>Celebration Mix</h3><span>$88</span></div>
+          <p class="product__copy">A cheerful, colorful gathering for life's happy moments.</p>
+          <button class="product__link" type="button" data-add-to-cart="Celebration Mix" data-price="88">Add to cart ↗</button>
+        </article>
+        <article class="product reveal d1">
+          <div class="product__art product__art--photo"><img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Soft blush flowers arranged in a full bouquet" loading="lazy" decoding="async"></div>
+          <div class="product__details"><h3>Blush Garden Bouquet</h3><span>$102</span></div>
+          <p class="product__copy">Gentle blush tones and lush blooms, gathered by hand.</p>
+          <button class="product__link" type="button" data-add-to-cart="Blush Garden Bouquet" data-price="102">Add to cart ↗</button>
+        </article>
+        <article class="product reveal d2">
+          <div class="product__art product__art--photo"><img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Delicate pink rose in a glass vase" loading="lazy" decoding="async"></div>
+          <div class="product__details"><h3>Petite Rose</h3><span>$58</span></div>
+          <p class="product__copy">A sweet single rose for a thoughtful little gesture.</p>
+          <button class="product__link" type="button" data-add-to-cart="Petite Rose" data-price="58">Add to cart ↗</button>
+        </article>
+        <article class="product reveal d3">
+          <div class="product__art product__art--photo"><img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Petite pink flower in a soft pastel shade" loading="lazy" decoding="async"></div>
+          <div class="product__details"><h3>Little Bloom</h3><span>$64</span></div>
+          <p class="product__copy">A delicate bloom that makes a lovely just-because gift.</p>
+          <button class="product__link" type="button" data-add-to-cart="Little Bloom" data-price="64">Add to cart ↗</button>
         </article>
       </div>
     </div>
@@ -604,18 +739,20 @@
         Get in touch
       </a>
     </div>
-    <div class="brand reveal">
-      <strong>stem &amp; story</strong>
-      <span>Seasonal flowers, hand-tied with care</span>
-    </div>
-    <div class="cols reveal d1">
-      <div>
-        <a href="#flowers">Shop bouquets</a>
-        <a href="#about">Our story</a>
-        <a href="mailto:hello@stemandstory.example">Contact</a>
+    <div class="foot__bottom">
+      <div class="brand reveal">
+        <strong>stem &amp; story</strong>
+        <span>Seasonal flowers, hand-tied with care</span>
       </div>
-      <div>
-        <a href="#top">Back to top</a>
+      <div class="cols reveal d1">
+        <div>
+          <a href="#flowers">Shop bouquets</a>
+          <a href="#about">Our story</a>
+          <a href="mailto:hello@stemandstory.example">Contact</a>
+        </div>
+        <div>
+          <a href="#top">Back to top</a>
+        </div>
       </div>
     </div>
   </section>
@@ -657,6 +794,9 @@ const speedEls = Array.from(document.querySelectorAll('[data-speed]'));
 const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
     if (e.isIntersecting) e.target.classList.add('in');
+    if (e.target.classList.contains('products')) {
+      document.body.classList.toggle('products-visible', e.isIntersecting);
+    }
   });
 }, { threshold: 0.3 });
 
@@ -691,13 +831,25 @@ onScroll();
 
 const loaderEl = document.getElementById('loader');
 const canvasEl = document.getElementById('bee');
+const loaderStartedAt = performance.now();
+let loadFinished = false;
 
 function finishLoad() {
-  loaderEl.classList.add('done');
-  document.body.classList.add('loaded');
+  if (loadFinished) return;
+  loadFinished = true;
+  window.clearTimeout(loaderTimeout);
+  const minimumLoaderTime = 2500;
+  const remaining = Math.max(0, minimumLoaderTime - (performance.now() - loaderStartedAt));
+  window.setTimeout(() => {
+    loaderEl.classList.add('done');
+    document.body.classList.add('loaded');
+  }, remaining);
 }
 
-setTimeout(finishLoad, 2500);
+const loaderTimeout = window.setTimeout(() => {
+  console.error('Timed out while loading the 3D bee model.');
+  finishLoad();
+}, 15000);
 
 /* ================================================================== */
 /* 5c. three.js scene                                                  */
@@ -1068,6 +1220,8 @@ function animate() {
 
 animate();
 </script>
+<script src="site-shell.js" defer></script>
+<script src="cart.js" defer></script>
 
 </body>
 </html>
